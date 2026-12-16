@@ -230,8 +230,8 @@ strong{font-weight:700}
 .hero{
   position:relative;isolation:isolate;overflow:hidden;
   display:flex;flex-direction:column;
-  min-height:min(92vh,820px);
-  min-height:min(92svh,820px);
+  min-height:min(94vh,860px);
+  min-height:min(94svh,860px);
   padding:clamp(92px,14vh,142px) 0 clamp(12px,2vh,22px);
   background:#060C18;color:#fff;
 }
@@ -332,6 +332,11 @@ strong{font-weight:700}
 @supports (backdrop-filter:blur(6px)){
   .hero-arrow{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 }
+@media (max-width:479px){
+  .hero-actions{width:100%;gap:8px}
+  .btn-hero{min-height:48px;padding:12px 17px;font-size:.92rem;gap:7px}
+  .btn-hero svg{width:15px;height:15px}
+}
 .hero-arrow svg{width:15px;height:15px}
 .hero-arrow:hover{background:#fff;border-color:#fff;color:#0B1526}
 .hero-arrow:active{transform:scale(.95)}
@@ -373,7 +378,7 @@ strong{font-weight:700}
 /* 히어로 바로 아래 — 명판(DATA PLATE) 밴드 */
 .idband{
   position:relative;overflow:hidden;scroll-margin-top:76px;
-  padding:clamp(38px,5.6vw,68px) 0;
+  padding:clamp(30px,4.2vw,52px) 0;
   background:var(--surface);border-bottom:1px solid var(--line);
 }
 .idband::before{
@@ -2101,7 +2106,7 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
   function syncHead(){
     if (!headEl) return;
     var y = window.pageYOffset || document.documentElement.scrollTop || 0;
-    var limit = heroEl ? Math.max(48, heroEl.offsetHeight - 110) : 48;
+    var limit = 72;
     headEl.classList.toggle('head-solid', y > limit);
   }
   syncHead();
