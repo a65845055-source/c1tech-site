@@ -33,7 +33,7 @@
   --shadow-sm:0 1px 2px rgba(12,21,36,.06);
   --grid-line:rgba(29,78,216,.09);
   --radius:14px;
-  --maxw:1120px;
+  --maxw:1144px;
   --font-sans:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,sans-serif;
   --font-cond:"Barlow Condensed","Pretendard",system-ui,sans-serif;
   --font-mono:"JetBrains Mono","D2Coding",ui-monospace,monospace;
@@ -82,8 +82,10 @@ strong{font-weight:700}
 ::selection{background:var(--blue);color:#fff}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
 
-.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 20px;min-width:0}
-@media (min-width:720px){.wrap{padding:0 32px}}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 26px;min-width:0}
+@media (min-width:540px){.wrap{padding:0 34px}}
+@media (min-width:720px){.wrap{padding:0 40px}}
+@media (min-width:980px){.wrap{padding:0 44px}}
 
 .eyebrow{
   font-family:var(--font-cond);
@@ -223,14 +225,16 @@ strong{font-weight:700}
   mask-image:radial-gradient(120% 92% at 18% 0%, #000 0%, rgba(0,0,0,.55) 44%, transparent 78%);
   pointer-events:none;
 }
+/* .wrap과 같은 요소에 얹히므로 좌우 여백은 .wrap의 padding을 그대로 씁니다.
+   (여기서 padding 축약형을 쓰면 좌우 값이 0으로 덮여 히어로만 가장자리에 붙습니다) */
 .hero-in{
   position:relative;
-  padding:44px 0 52px;
+  padding-top:44px;padding-bottom:52px;
   display:grid;gap:34px;
 }
-@media (min-width:720px){.hero-in{padding:64px 0 72px}}
+@media (min-width:720px){.hero-in{padding-top:64px;padding-bottom:72px}}
 @media (min-width:980px){
-  .hero-in{grid-template-columns:minmax(0,1.15fr) minmax(340px,.85fr);gap:56px;align-items:center;padding:88px 0 96px}
+  .hero-in{grid-template-columns:minmax(0,1.15fr) minmax(340px,.85fr);gap:56px;align-items:center;padding-top:88px;padding-bottom:96px}
 }
 .hero-copy{min-width:0}
 /* 히어로 브랜드 마크 (명함 앞면의 큰 C1) — 로고 아래로 SENTROL 배지를 내려 겹침·넘침 방지 */
