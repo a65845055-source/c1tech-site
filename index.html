@@ -303,11 +303,8 @@ strong{font-weight:700}
 .btn-hero svg{width:17px;height:17px;flex:0 0 auto}
 .btn-hero.solid{background:#fff;color:#0B1526;box-shadow:0 16px 34px -22px rgba(0,0,0,.95)}
 .btn-hero.solid:hover{background:#E8F0FF}
-.btn-hero.line{border-color:rgba(255,255,255,.58);background:rgba(7,13,25,.46);color:#fff;text-shadow:0 1px 14px rgba(3,8,16,.55)}
-@supports (backdrop-filter:blur(6px)){
-  .btn-hero.line{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-}
-.btn-hero.line:hover{background:#fff;border-color:#fff;color:#0B1526}
+.btn-hero.hero-blue{background:#1D4ED8;border-color:#3F6DE8;color:#fff;box-shadow:0 18px 36px -24px rgba(3,8,16,.95)}
+.btn-hero.hero-blue:hover{background:#2563EB;border-color:#6C93F2}
 .btn-hero:active{transform:translateY(1px)}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:9px;
@@ -1202,7 +1199,7 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12H5"/><path d="M11.2 5.3 4.5 12l6.7 6.7"/></svg>
         자료실
       </a>
-      <a class="btn-hero line" href="#stock">
+      <a class="btn-hero hero-blue" href="#stock">
         판매재고
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12H19"/><path d="M12.8 5.3 19.5 12l-6.7 6.7"/></svg>
       </a>
