@@ -374,6 +374,10 @@ strong{font-weight:700}
   .hero-slide img,.hero-slide.is-active img{animation:none;transform:none}
   .hero-scroll svg{animation:none}
 }
+/* 좌은 화면: 하단 고정 연락 바에 "SCROLL DOWN"이 걈이지 않도록 여백 확보 */
+@media (max-width:859px){
+  .hero{padding-bottom:calc(clamp(10px,1.6vh,16px) + 60px)}
+}
 
 /* 히어로 바로 아래 — 명판(DATA PLATE) 밴드 */
 .idband{
