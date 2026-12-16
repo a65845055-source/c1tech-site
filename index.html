@@ -105,18 +105,25 @@ strong{font-weight:700}
 }
 .eyebrow .en{letter-spacing:.14em}
 
-/* ---------- 헤더 ---------- */
+/* ---------- 헤더 (히어로 위 투명 → 스크롤 시 라이트 글래스) ---------- */
 .site-head{
-  position:relative;z-index:40;
-  background:var(--glass);
-  border-bottom:1px solid var(--line);
+  position:fixed;top:0;left:0;right:0;z-index:60;
+  background:transparent;border-bottom:1px solid transparent;
+  color:#fff;
+  transition:background-color .34s ease, border-color .34s ease, color .34s ease, box-shadow .34s ease;
+}
+.site-head.head-solid{
+  background:var(--glass);border-bottom-color:var(--line);color:var(--ink);
+  box-shadow:0 12px 32px -28px rgba(6,12,24,.9);
 }
 @supports (backdrop-filter:blur(8px)){
-  .site-head{backdrop-filter:saturate(140%) blur(12px);-webkit-backdrop-filter:saturate(140%) blur(12px)}
+  .site-head.head-solid{backdrop-filter:saturate(140%) blur(12px);-webkit-backdrop-filter:saturate(140%) blur(12px)}
 }
-@media (min-width:860px){
-  .site-head{position:sticky;top:0}
-}
+/* 다크 히어로 위에서는 흰 실루엣 로고, 라이트 헤더에서는 컬러 로고 */
+.site-head .logo-ondark{display:block;color:#fff}
+.site-head .logo-onlight{display:none}
+.site-head.head-solid .logo-ondark{display:none}
+.site-head.head-solid .logo-onlight{display:block}
 .head-in{display:flex;align-items:center;gap:16px;height:64px}
 @media (min-width:860px){.head-in{height:76px;gap:28px}}
 /* 브랜드 락업 — 명함 로고(세리프 C1 + 헤비 고딕 시원기술 + 은박) */
@@ -137,8 +144,6 @@ strong{font-weight:700}
 .lockup .brandmark{height:32px}
 @media (min-width:400px){.lockup .brandmark{height:35px}}
 @media (min-width:860px){.lockup .brandmark{height:42px}}
-/* 히어로 로고 — 모바일은 화면 폭을 채우고(≈2배), 넓은 화면에서는 높이 약 160px */
-.hero-brand .brandmark{width:100%;height:auto;aspect-ratio:443.9/136.8;max-width:549px}
 .plate-head .brandmark{height:31px}
 .foot-brand .brandmark{height:28px}
 /* 명함 뒷면의 빨간 표기 — SENTROL 전문 */
@@ -152,13 +157,13 @@ strong{font-weight:700}
   background:currentColor;opacity:.4;
 }
 @media (min-width:860px){.lockup .sentrol{font-size:.86rem}}
-.hero-brand .sentrol{font-size:1.15rem;font-weight:800}
-@media (min-width:980px){.hero-brand .sentrol{font-size:1.24rem}}
+/* 히어로 위(어두운 배경)에서는 배지를 밝게 */
+.site-head .sentrol{color:#FF9B9B}
+.site-head.head-solid .sentrol{color:var(--sentrol)}
 /* 등장 + 은박 광택이 지나가는 애니메이션 */
 @keyframes bmIn{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:none}}
 @keyframes bmSweep{0%,38%{transform:translateX(-250px)}74%,100%{transform:translateX(510px)}}
 .brandmark{animation:bmIn .9s cubic-bezier(.22,.72,.28,1) both}
-.hero-brand .brandmark{animation-duration:1.2s}
 .brandmark .bm-sheen{animation:bmSweep 7.4s cubic-bezier(.42,.05,.4,1) infinite}
 @media (prefers-reduced-motion: reduce){
   .brandmark{animation:none}
@@ -170,15 +175,19 @@ strong{font-weight:700}
 .nav a{
   position:relative;
   display:block;padding:9px 13px;border-radius:8px;
-  font-size:.92rem;font-weight:600;color:var(--ink-2);
+  font-size:.92rem;font-weight:600;color:rgba(255,255,255,.84);
   transition:color .18s ease, background-color .18s ease;
 }
-.nav a:hover{color:var(--ink);background:var(--bg-2)}
-.nav a[aria-current="true"]{color:var(--blue)}
+.nav a:hover{color:#fff;background:rgba(255,255,255,.13)}
+.nav a[aria-current="true"]{color:#fff}
 .nav a[aria-current="true"]::after{
   content:"";position:absolute;left:13px;right:13px;bottom:3px;height:2px;
-  background:var(--blue);border-radius:2px;
+  background:#fff;border-radius:2px;
 }
+.site-head.head-solid .nav a{color:var(--ink-2)}
+.site-head.head-solid .nav a:hover{color:var(--ink);background:var(--bg-2)}
+.site-head.head-solid .nav a[aria-current="true"]{color:var(--blue)}
+.site-head.head-solid .nav a[aria-current="true"]::after{background:var(--blue)}
 /* 큰 로고 때문에 메뉴가 눌리지 않도록 중간 폭에서는 간격을 좀 줄입니다 */
 @media (min-width:860px) and (max-width:1039px){
   .head-in{gap:18px}
@@ -192,15 +201,19 @@ strong{font-weight:700}
   margin-left:auto;
   display:inline-flex;align-items:center;gap:7px;
   padding:9px 15px;border-radius:999px;
-  border:1px solid var(--line-strong);
-  background:var(--surface);
+  border:1px solid rgba(255,255,255,.5);
+  background:rgba(255,255,255,.1);
   font-family:var(--font-mono);font-size:.82rem;font-weight:600;
-  color:var(--ink);white-space:nowrap;
-  box-shadow:var(--shadow-sm);
-  transition:border-color .18s ease, color .18s ease, transform .18s ease;
+  color:#fff;white-space:nowrap;
+  transition:border-color .18s ease, color .18s ease, background-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+@supports (backdrop-filter:blur(6px)){
+  .head-tel{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 }
 @media (min-width:860px){.head-tel{margin-left:8px;padding:10px 18px;font-size:.86rem}}
-.head-tel:hover{border-color:var(--blue);color:var(--blue)}
+.head-tel:hover{border-color:#fff;background:#fff;color:#0B1526}
+.site-head.head-solid .head-tel{background:var(--surface);border-color:var(--line-strong);color:var(--ink);box-shadow:var(--shadow-sm)}
+.site-head.head-solid .head-tel:hover{border-color:var(--blue);color:var(--blue);background:var(--surface)}
 .head-tel:active{transform:translateY(1px)}
 .head-tel svg{width:14px;height:14px;flex:0 0 auto}
 .head-tel .lbl{display:none}
@@ -213,58 +226,80 @@ strong{font-weight:700}
   .head-tel span:not(.lbl){display:none}
 }
 
-/* ---------- 히어로 ---------- */
-.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-.hero::before{
-  content:"";position:absolute;inset:0;
-  background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size:32px 32px;
-  background-position:-1px -1px;
-  -webkit-mask-image:radial-gradient(120% 92% at 18% 0%, #000 0%, rgba(0,0,0,.55) 44%, transparent 78%);
-  mask-image:radial-gradient(120% 92% at 18% 0%, #000 0%, rgba(0,0,0,.55) 44%, transparent 78%);
-  pointer-events:none;
+/* ---------- 히어로: 풀스크린 슬라이드 배너 ---------- */
+.hero{
+  position:relative;isolation:isolate;overflow:hidden;
+  display:flex;flex-direction:column;
+  min-height:min(92vh,820px);
+  min-height:min(92svh,820px);
+  padding:clamp(92px,14vh,142px) 0 clamp(12px,2vh,22px);
+  background:#060C18;color:#fff;
 }
-/* .wrap과 같은 요소에 얹히므로 좌우 여백은 .wrap의 padding을 그대로 씁니다.
-   (여기서 padding 축약형을 쓰면 좌우 값이 0으로 덮여 히어로만 가장자리에 붙습니다) */
+.hero-slides{position:absolute;inset:0;z-index:-3;overflow:hidden}
+.hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.15s ease}
+.hero-slide.is-active{opacity:1}
+.hero-slide img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transform:scale(1.03)}
+.hero-slide.is-active img{animation:heroDrift 9s ease-out both}
+@keyframes heroDrift{from{transform:scale(1.075)}to{transform:scale(1.005)}}
+/* 어느 사진 위에서도 흰 글자가 읽히도록 입히는 어두운 스크림 */
+.hero-veil{
+  position:absolute;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(72% 58% at 50% 46%, rgba(5,10,20,.62) 0%, rgba(5,10,20,.36) 58%, rgba(5,10,20,.14) 100%),
+    linear-gradient(180deg, rgba(5,10,20,.66) 0%, rgba(5,10,20,.22) 36%, rgba(5,10,20,.30) 62%, rgba(5,10,20,.86) 100%);
+}
+/* .wrap과 함께 쓰므로 좌우 여백은 .wrap의 padding을 그대로 씁니다(padding 축약형 금지) */
 .hero-in{
-  position:relative;
-  padding-top:44px;padding-bottom:52px;
-  display:grid;gap:34px;
+  position:relative;z-index:1;flex:1 1 auto;min-width:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;
+  padding-top:clamp(6px,2.4vh,26px);padding-bottom:clamp(6px,2.4vh,26px);
 }
-@media (min-width:720px){.hero-in{padding-top:64px;padding-bottom:72px}}
-@media (min-width:980px){
-  .hero-in{grid-template-columns:minmax(0,1.15fr) minmax(340px,.85fr);gap:56px;align-items:center;padding-top:88px;padding-bottom:96px}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.72em;max-width:100%;
+  margin:0;padding:9px 17px 9px 14px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.36);background:rgba(255,255,255,.09);
+  font-family:var(--font-cond);font-size:clamp(.64rem,2.5vw,.82rem);font-weight:700;
+  letter-spacing:.17em;text-transform:uppercase;line-height:1;color:#EDF2FB;
 }
-.hero-copy{min-width:0}
-/* 히어로 브랜드 마크 (명함 앞면의 큰 C1) — 로고 아래로 SENTROL 배지를 내려 겹침·넘침 방지 */
-.hero-brand{margin:0 0 20px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0}
-
-.hero .eyebrow{color:var(--blue);font-size:.8rem;letter-spacing:.2em}
+@supports (backdrop-filter:blur(8px)){
+  .hero-badge{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+}
+.hero-badge i{width:7px;height:7px;border-radius:50%;background:#7FA8FF;box-shadow:0 0 0 4px rgba(127,168,255,.24);flex:0 0 auto}
+@media (max-width:419px){
+  .hero-badge{font-size:.62rem;letter-spacing:.11em;padding:8px 13px 8px 11px;gap:.55em}
+}
 .hero h1{
-  margin:16px 0 0;
-  font-size:clamp(2.15rem,8.4vw,3.1rem);
-  line-height:1.1;
-  letter-spacing:-.035em;
-  font-weight:800;
-  text-wrap:balance;
+  margin:clamp(15px,3vw,26px) 0 0;
+  font-size:clamp(2.05rem,6.9vw,4.35rem);
+  line-height:1.09;letter-spacing:-.045em;font-weight:800;color:#fff;
+  text-wrap:balance;text-shadow:0 2px 30px rgba(3,8,16,.6);
 }
-@media (min-width:980px){.hero h1{font-size:clamp(3rem,4.3vw,4.1rem)}}
-.hero h1 em{font-style:normal;color:var(--blue)}
-.hero .lead{
-  margin:20px 0 0;
-  max-width:36em;
-  font-size:1rem;line-height:1.75;color:var(--ink-2);
+.hero h1 em{
+  font-style:normal;color:#fff;text-shadow:none;
+  background:linear-gradient(178deg,#FFFFFF 26%,#9DC0FF 100%);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
 }
-@media (min-width:980px){.hero .lead{font-size:1.06rem}}
-.slogan{
-  margin:26px 0 0;
-  display:flex;align-items:center;gap:12px;
-  font-size:.95rem;font-weight:700;color:var(--ink);
+.hero-sub{
+  margin:clamp(14px,2.4vw,22px) 0 0;max-width:37em;
+  font-size:clamp(.92rem,1.85vw,1.06rem);line-height:1.82;
+  color:rgba(234,241,252,.9);text-shadow:0 1px 16px rgba(3,8,16,.55);
 }
-.slogan::before{content:"";width:26px;height:2px;background:var(--blue);flex:0 0 auto}
-.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0}
+.hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:11px;margin:clamp(22px,3.2vw,32px) 0 0}
+.btn-hero{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:52px;padding:13px 26px;border-radius:999px;
+  font-size:.97rem;font-weight:700;letter-spacing:-.01em;
+  border:1px solid transparent;
+  transition:transform .16s ease,background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease;
+}
+.btn-hero svg{width:17px;height:17px;flex:0 0 auto}
+.btn-hero.solid{background:#fff;color:#0B1526;box-shadow:0 16px 34px -22px rgba(0,0,0,.95)}
+.btn-hero.solid:hover{background:#E8F0FF}
+.btn-hero.line{border-color:rgba(255,255,255,.62);background:rgba(255,255,255,.07);color:#fff}
+.btn-hero.line:hover{background:#fff;border-color:#fff;color:#0B1526}
+.btn-hero:active{transform:translateY(1px)}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:9px;
   min-height:48px;padding:12px 22px;border-radius:10px;
@@ -282,13 +317,93 @@ strong{font-weight:700}
   .btn-primary{background:var(--blue);color:#07101F}
   .btn-primary:hover{background:var(--blue-2)}
 }
-.hero-facts{
-  margin:30px 0 0;padding-top:18px;border-top:1px solid var(--line);
-  display:flex;flex-wrap:wrap;gap:6px 22px;
-  font-family:var(--font-mono);font-size:.72rem;letter-spacing:.02em;color:var(--ink-3);
+/* 슬라이드 조작: 점 인디케이터 + 좌우 화살표 (데스크톱은 화면 좌우 끝으로) */
+.hero-nav{
+  position:relative;z-index:2;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  margin:clamp(20px,3vh,30px) auto 0;
 }
-.hero-facts b{color:var(--ink-2);font-weight:600}
-.hero-facts span{white-space:nowrap}
+.hero-arrow{
+  width:40px;height:40px;flex:0 0 auto;border-radius:50%;padding:0;
+  border:1px solid rgba(255,255,255,.42);background:rgba(255,255,255,.07);color:#fff;
+  display:grid;place-items:center;cursor:pointer;
+  transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .2s ease;
+}
+@supports (backdrop-filter:blur(6px)){
+  .hero-arrow{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+}
+.hero-arrow svg{width:15px;height:15px}
+.hero-arrow:hover{background:#fff;border-color:#fff;color:#0B1526}
+.hero-arrow:active{transform:scale(.95)}
+.hero-dots{display:flex;align-items:center;gap:9px}
+.hero-dot{
+  width:9px;height:9px;padding:0;border:0;border-radius:999px;
+  background:rgba(255,255,255,.4);cursor:pointer;
+  transition:width .28s ease,background-color .28s ease;
+}
+.hero-dot:hover{background:rgba(255,255,255,.72)}
+.hero-dot.is-on{width:26px;background:#fff}
+@media (min-width:880px){
+  .hero-nav{position:static;margin:0 auto}
+  .hero-arrow{position:absolute;top:48%;width:50px;height:50px;z-index:3;transform:translateY(-50%)}
+  .hero-arrow:hover{transform:translateY(-50%) scale(1.05)}
+  .hero-arrow:active{transform:translateY(-50%) scale(.97)}
+  .hero-arrow.prev{left:clamp(18px,3vw,52px)}
+  .hero-arrow.next{right:clamp(18px,3vw,52px)}
+  .hero-dots{position:relative;z-index:3;gap:11px}
+  .hero-dot{width:10px;height:10px}
+  .hero-dot.is-on{width:32px}
+}
+/* Scroll Down 유도 */
+.hero-scroll{
+  position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:8px;
+  margin:clamp(12px,2.2vh,20px) auto 0;width:max-content;
+  font-family:var(--font-cond);font-size:.72rem;font-weight:600;
+  letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.8);
+  transition:color .2s ease;
+}
+.hero-scroll:hover{color:#fff}
+.hero-scroll svg{width:15px;height:15px;animation:scrollNudge 2s ease-in-out infinite}
+@keyframes scrollNudge{0%,100%{transform:translateY(-2px);opacity:.55}50%{transform:translateY(3px);opacity:1}}
+@media (prefers-reduced-motion: reduce){
+  .hero-slide img,.hero-slide.is-active img{animation:none;transform:none}
+  .hero-scroll svg{animation:none}
+}
+
+/* 히어로 바로 아래 — 명판(DATA PLATE) 밴드 */
+.idband{
+  position:relative;overflow:hidden;scroll-margin-top:76px;
+  padding:clamp(38px,5.6vw,68px) 0;
+  background:var(--surface);border-bottom:1px solid var(--line);
+}
+.idband::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size:30px 30px;
+  -webkit-mask-image:radial-gradient(90% 80% at 78% 50%, #000 0%, rgba(0,0,0,.45) 50%, transparent 82%);
+  mask-image:radial-gradient(90% 80% at 78% 50%, #000 0%, rgba(0,0,0,.45) 50%, transparent 82%);
+}
+.idband-in{position:relative;min-width:0}
+@media (min-width:900px){
+  .idband-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:clamp(32px,4vw,56px);align-items:center}
+}
+.idband-copy{min-width:0}
+.idband-copy .eyebrow{color:var(--ink-3)}
+.idband-copy h2{
+  margin:12px 0 0;font-size:clamp(1.3rem,3.6vw,1.72rem);line-height:1.34;
+  letter-spacing:-.03em;font-weight:800;text-wrap:balance;
+}
+.idband-lede{margin:14px 0 0;max-width:34em;font-size:.92rem;line-height:1.8;color:var(--ink-2)}
+.idband-link{
+  display:inline-flex;align-items:center;gap:6px;margin:18px 0 0;
+  font-size:.88rem;font-weight:700;color:var(--blue);
+}
+.idband-link svg{width:15px;height:15px;transition:transform .2s ease}
+.idband-link:hover svg{transform:translateX(3px)}
+.idband .plate{max-width:560px;margin:26px auto 0;width:100%}
+@media (min-width:900px){.idband .plate{margin:0}}
 
 /* 명판(nameplate) */
 .plate{
@@ -346,9 +461,9 @@ strong{font-weight:700}
 .screw.bl{bottom:8px;left:8px}.screw.br{bottom:8px;right:8px}
 
 /* ---------- 섹션 ---------- */
-.sec{padding:clamp(52px,7vw,96px) 0;border-bottom:1px solid var(--line);scroll-margin-top:12px}
+.sec{padding:clamp(52px,7vw,96px) 0;border-bottom:1px solid var(--line);scroll-margin-top:76px}
 @media (min-width:860px){.sec,.cta{scroll-margin-top:84px}}
-.sec:nth-of-type(even){background:var(--bg-2)}
+.sec.alt{background:var(--bg-2)}
 .sec-head{max-width:52em}
 .sec-head h2{
   margin:12px 0 0;
@@ -938,6 +1053,9 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
 @media print{
   .site-head,.dock,.cta-actions,.map-link{display:none !important}
   body{background:#fff;color:#000;padding-bottom:0}
+  .hero{min-height:0 !important;display:block;background:#fff !important;color:#000 !important;padding:18px 0}
+  .hero-slides,.hero-veil,.hero-arrow,.hero-dots,.hero-scroll{display:none !important}
+  .hero h1,.hero h1 em,.hero-sub,.hero-badge{color:#000 !important;-webkit-text-fill-color:#000 !important;text-shadow:none !important;background:none !important;border-color:#999 !important}
   .sec,.cta,.hero{border-color:#ccc;padding:18px 0;break-inside:avoid}
   .cta{background:#fff !important;color:#000 !important}
   .cta h2,.cta p,.cta .eyebrow,.cta-card .v,.cta-card .k{color:#000 !important}
@@ -990,7 +1108,8 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
 <header class="site-head">
   <div class="wrap head-in">
     <a class="lockup" href="#top" aria-label="시원기술 SENTROL 전문 — 홈">
-      <svg class="brandmark" viewBox="0 0 443.9 116.0" role="img" aria-label="시원기술 — C1 로고" focusable="false"><use href="#bmC1" fill="url(#bmC)"/><use href="#bmOne" fill="url(#bmC)"/><use href="#bmTitle" fill="url(#bmF)" stroke="var(--foil-edge)" stroke-width="0.9" stroke-linejoin="round" paint-order="stroke"/><g mask="url(#bmM)" style="pointer-events:none"><g transform="skewX(-16)"><rect class="bm-sheen" x="0" y="-12" width="186" height="152" fill="url(#bmS)"/></g></g></svg>
+      <svg class="brandmark logo-ondark" viewBox="0 0 443.9 116" aria-hidden="true" focusable="false"><g fill="currentColor"><use href="#bmC1"/><use href="#bmOne"/><use href="#bmTitle"/></g></svg>
+      <svg class="brandmark logo-onlight" viewBox="0 0 443.9 116.0" role="img" aria-label="시원기술 — C1 로고" focusable="false"><use href="#bmC1" fill="url(#bmC)"/><use href="#bmOne" fill="url(#bmC)"/><use href="#bmTitle" fill="url(#bmF)" stroke="var(--foil-edge)" stroke-width="0.9" stroke-linejoin="round" paint-order="stroke"/><g mask="url(#bmM)" style="pointer-events:none"><g transform="skewX(-16)"><rect class="bm-sheen" x="0" y="-12" width="186" height="152" fill="url(#bmS)"/></g></g></svg>
       <span class="sentrol">SENTROL 전문</span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">
@@ -1008,32 +1127,69 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
   </div>
 </header>
 
-<!-- ===== 히어로 ===== -->
+<!-- ===== 히어로: 풀스크린 슬라이드 ===== -->
 <main id="main">
-<section class="hero">
+<section class="hero" id="hero" aria-roledescription="캐러셀" aria-label="시원기술 대표 이미지">
+  <div class="hero-slides" aria-hidden="true">
+    <div class="hero-slide is-active">
+      <img src="hero/hero-cnc.jpg" srcset="hero/hero-cnc-960.jpg 960w, hero/hero-cnc.jpg 1920w" sizes="100vw" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
+    </div>
+    <div class="hero-slide">
+      <img data-src="hero/hero-control.jpg" data-srcset="hero/hero-control-960.jpg 960w, hero/hero-control.jpg 1920w" sizes="100vw" alt="" width="1920" height="1080" decoding="async">
+    </div>
+    <div class="hero-slide">
+      <img data-src="hero/hero-factory.jpg" data-srcset="hero/hero-factory-960.jpg 960w, hero/hero-factory.jpg 1920w" sizes="100vw" alt="" width="1920" height="1080" decoding="async">
+    </div>
+  </div>
+  <div class="hero-veil" aria-hidden="true"></div>
+
   <div class="wrap hero-in">
-    <div class="hero-copy reveal">
-      <div class="hero-brand">
-        <svg class="brandmark" viewBox="0 0 443.9 136.8" role="img" aria-label="시원기술 C1 로고" focusable="false"><use href="#bmC1" fill="url(#bmC)"/><use href="#bmOne" fill="url(#bmC)"/><use href="#bmTitle" fill="url(#bmF)" stroke="var(--foil-edge)" stroke-width="0.9" stroke-linejoin="round" paint-order="stroke" filter="url(#bmThin)"/><use href="#bmTag" style="fill:var(--tag-ink,#798596)"/><g mask="url(#bmM)" style="pointer-events:none"><g transform="skewX(-16)"><rect class="bm-sheen" x="0" y="-12" width="186" height="152" fill="url(#bmS)"/></g></g></svg>
-        <span class="sentrol">SENTROL 전문</span>
-      </div>
-      <p class="eyebrow">Industrial CNC Service <span aria-hidden="true">—</span> Changwon, Korea</p>
-      <h1>산업기계 CNC<br><em>수리·개조</em> 전문</h1>
-      <p class="lead">
-        센트롤(SENTROL) CNC 유지보수부터 노후 공작기계 리트로핏, 서보·스핀들 A/S와 단종된 부품(서보, NC, 스핀들) 대체,
-        USB DNC·무선 MPG 공급, 조작 패널 제작·개발까지. 현장 진단에서 시운전 확인까지 직접 대응합니다.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="tel:010-6584-5055">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5c0-.6.4-1 1-1h2.4c.5 0 .9.3 1 .8l.8 3.2c.1.4 0 .8-.4 1L7 10.2a12 12 0 0 0 6.8 6.8l1.2-1.8c.2-.3.6-.5 1-.4l3.2.8c.5.1.8.5.8 1V19c0 .6-.4 1-1 1h-1A15 15 0 0 1 4 6V5z"/></svg>
-          전화 문의
-        </a>
-        <a class="btn btn-ghost" href="#fields">사업분야 보기</a>
-      </div>
-      <p class="hero-facts">
-        <span>사업자등록번호 <b>629-41-00726</b></span>
-        <span>창원시 의창구 평산로 33</span>
-      </p>
+    <p class="hero-badge"><i aria-hidden="true"></i>SENTROL 전문 · INDUSTRIAL CNC SERVICE</p>
+    <h1>산업기계 CNC<br><em>수리·개조</em> 전문</h1>
+    <p class="hero-sub">센트롤(SENTROL) 유지보수부터 노후 공작기계 리트로핏·단종 부품 대체까지, 현장 진단에서 시운전 확인까지 직접 대응합니다.</p>
+    <div class="hero-actions">
+      <a class="btn-hero solid" href="tel:010-6584-5055">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5c0-.6.4-1 1-1h2.4c.5 0 .9.3 1 .8l.8 3.2c.1.4 0 .8-.4 1L7 10.2a12 12 0 0 0 6.8 6.8l1.2-1.8c.2-.3.6-.5 1-.4l3.2.8c.5.1.8.5.8 1V19c0 .6-.4 1-1 1h-1A15 15 0 0 1 4 6V5z"/></svg>
+        전화 문의
+      </a>
+      <a class="btn-hero line" href="#fields">
+        사업분야 보기
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-nav">
+    <button class="hero-arrow prev" type="button" aria-label="이전 배경 이미지" aria-controls="hero">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7"/></svg>
+    </button>
+    <div class="hero-dots" role="group" aria-label="배경 이미지 선택">
+      <button class="hero-dot is-on" type="button" aria-current="true" aria-label="1번 이미지 — 정밀 CNC 가공"></button>
+      <button class="hero-dot" type="button" aria-label="2번 이미지 — CNC 제어반"></button>
+      <button class="hero-dot" type="button" aria-label="3번 이미지 — 산업 현장"></button>
+    </div>
+    <button class="hero-arrow next" type="button" aria-label="다음 배경 이미지" aria-controls="hero">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+
+  <a class="hero-scroll" href="#about">
+    Scroll Down
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v13M6 12.5l6 6 6-6"/></svg>
+  </a>
+</section>
+
+<!-- ===== 명판(DATA PLATE) 밴드 ===== -->
+<section class="idband" id="about">
+  <div class="wrap idband-in">
+    <div class="idband-copy reveal">
+      <p class="eyebrow"><span class="en">Company Data Plate</span></p>
+      <h2>명판에 새긴 정보 그대로,<br>끝까지 책임지고 대응합니다.</h2>
+      <p class="idband-lede">사업자등록증 기준 정보입니다. 장비 기종과 제어기, 증상을 알려 주시면 원인과 대응 방법부터 안내드립니다.</p>
+      <a class="idband-link" href="#company">
+        회사 정보 더 보기
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg>
+      </a>
     </div>
 
     <aside class="plate reveal" aria-label="사업자 정보 요약">
@@ -1056,7 +1212,7 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
 </section>
 
 <!-- ===== 01 사업분야 ===== -->
-<section class="sec" id="fields">
+<section class="sec alt" id="fields">
   <div class="wrap">
     <div class="sec-head reveal">
       <p class="eyebrow"><span class="num">01</span> 사업분야 <span class="en">Scope of Service</span></p>
@@ -1476,7 +1632,7 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
 </section>
 
 <!-- ===== 03 재고 ===== -->
-<section class="sec" id="stock">
+<section class="sec alt" id="stock">
   <div class="wrap">
     <div class="sec-head reveal">
       <p class="eyebrow"><span class="num">03</span> 재고 <span class="en">Stock &amp; Inventory</span></p>
@@ -1771,7 +1927,7 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
 </section>
 
 <!-- ===== 05 회사 정보 ===== -->
-<section class="sec" id="company">
+<section class="sec alt" id="company">
   <div class="wrap">
     <div class="sec-head reveal">
       <p class="eyebrow"><span class="num">05</span> 회사 정보 <span class="en">Company Information</span></p>
@@ -1938,6 +2094,86 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
         });
       });
     });
+  }
+  /* 헤더: 히어로 위에서는 투명, 내려가면 라이트 글래스 */
+  var headEl = document.querySelector('.site-head');
+  var heroEl = document.getElementById('hero');
+  function syncHead(){
+    if (!headEl) return;
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var limit = heroEl ? Math.max(48, heroEl.offsetHeight - 110) : 48;
+    headEl.classList.toggle('head-solid', y > limit);
+  }
+  syncHead();
+  window.addEventListener('scroll', syncHead, { passive: true });
+  window.addEventListener('resize', syncHead);
+
+  /* 히어로 풀스크린 슬라이드 (5.5초 자동 크로스페이드 + 화살표·점·스와이프) */
+  if (heroEl) {
+    var slides = [].slice.call(heroEl.querySelectorAll('.hero-slide'));
+    var dots = [].slice.call(heroEl.querySelectorAll('.hero-dot'));
+    var arrowPrev = heroEl.querySelector('.hero-arrow.prev');
+    var arrowNext = heroEl.querySelector('.hero-arrow.next');
+    var cur = 0, timer = null, DELAY = 5500;
+
+    function loadSlide(i){
+      var img = slides[i] && slides[i].querySelector('img');
+      if (img && !img.getAttribute('src') && img.dataset.src) {
+        if (img.dataset.srcset) img.srcset = img.dataset.srcset;
+        img.src = img.dataset.src;
+      }
+    }
+    function go(i){
+      cur = (i + slides.length) % slides.length;
+      slides.forEach(function(s, k){
+        var on = k === cur;
+        s.classList.toggle('is-active', on);
+        if (on) loadSlide(k);
+      });
+      dots.forEach(function(d, n){
+        d.classList.toggle('is-on', n === cur);
+        if (n === cur) d.setAttribute('aria-current', 'true');
+        else d.removeAttribute('aria-current');
+      });
+    }
+    function pause(){ if (timer) { clearInterval(timer); timer = null; } }
+    function play(){
+      pause();
+      if (reduce) return;
+      timer = setInterval(function(){ go(cur + 1); }, DELAY);
+    }
+    function jump(i){ go(i); play(); }
+
+    if (arrowPrev) arrowPrev.addEventListener('click', function(){ jump(cur - 1); });
+    if (arrowNext) arrowNext.addEventListener('click', function(){ jump(cur + 1); });
+    dots.forEach(function(d, n){ d.addEventListener('click', function(){ jump(n); }); });
+    heroEl.addEventListener('pointerenter', pause);
+    heroEl.addEventListener('pointerleave', play);
+    heroEl.addEventListener('focusin', pause);
+    heroEl.addEventListener('focusout', play);
+    document.addEventListener('visibilitychange', function(){ document.hidden ? pause() : play(); });
+
+    var sx = null, sy = null;
+    heroEl.addEventListener('touchstart', function(e){
+      var t = e.touches[0]; sx = t.clientX; sy = t.clientY;
+    }, { passive: true });
+    heroEl.addEventListener('touchend', function(e){
+      if (sx === null) return;
+      var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+      sx = null;
+      if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.3) jump(dx < 0 ? cur + 1 : cur - 1);
+    }, { passive: true });
+    heroEl.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowLeft') jump(cur - 1);
+      else if (e.key === 'ArrowRight') jump(cur + 1);
+    });
+
+    function preload(){ slides.forEach(function(s, i){ loadSlide(i); }); }
+    if (document.readyState === 'complete') preload();
+    else window.addEventListener('load', preload);
+
+    go(0);
+    play();
   }
 })();
 </script>
