@@ -175,7 +175,7 @@ strong{font-weight:700}
 .nav a{
   position:relative;
   display:block;padding:9px 13px;border-radius:8px;
-  font-size:.92rem;font-weight:600;color:rgba(255,255,255,.84);
+  font-size:.92rem;font-weight:600;color:rgba(255,255,255,.84);white-space:nowrap;
   transition:color .18s ease, background-color .18s ease;
 }
 .nav a:hover{color:#fff;background:rgba(255,255,255,.13)}
@@ -190,12 +190,18 @@ strong{font-weight:700}
 .site-head.head-solid .nav a[aria-current="true"]::after{background:var(--blue)}
 /* 큰 로고 때문에 메뉴가 눌리지 않도록 중간 폭에서는 간격을 좀 줄입니다 */
 @media (min-width:860px) and (max-width:1039px){
-  .head-in{gap:18px}
+  .head-in{gap:14px}
   .lockup{gap:10px}
   .lockup .brandmark{height:37px}
   .lockup .sentrol{font-size:.76rem}
-  .nav a{padding:9px 6px;font-size:.83rem}
-  .nav a[aria-current="true"]::after{left:6px;right:6px}
+  .nav a{padding:9px 5px;font-size:.8rem}
+  .nav a[aria-current="true"]::after{left:5px;right:5px}
+  .head-tel{padding:9px 12px;font-size:.78rem}
+}
+@media (min-width:1040px) and (max-width:1199px){
+  .nav a{padding:9px 8px;font-size:.86rem}
+  .nav a[aria-current="true"]::after{left:8px;right:8px}
+  .head-tel{padding:10px 14px;font-size:.8rem}
 }
 .head-tel{
   margin-left:auto;
