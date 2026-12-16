@@ -303,7 +303,10 @@ strong{font-weight:700}
 .btn-hero svg{width:17px;height:17px;flex:0 0 auto}
 .btn-hero.solid{background:#fff;color:#0B1526;box-shadow:0 16px 34px -22px rgba(0,0,0,.95)}
 .btn-hero.solid:hover{background:#E8F0FF}
-.btn-hero.line{border-color:rgba(255,255,255,.62);background:rgba(255,255,255,.07);color:#fff}
+.btn-hero.line{border-color:rgba(255,255,255,.75);background:rgba(255,255,255,.16);color:#fff}
+@supports (backdrop-filter:blur(6px)){
+  .btn-hero.line{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+}
 .btn-hero.line:hover{background:#fff;border-color:#fff;color:#0B1526}
 .btn-hero:active{transform:translateY(1px)}
 .btn{
